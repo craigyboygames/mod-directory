@@ -4,8 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Craigyboy Games • FS25 Mod Directory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
 <style>
-:root{color-scheme:dark;--ink:#f7f6ee;--muted:#a8b6a8;--bg:#101c15;--panel:#1c2b21;--line:#354b3b;--accent:#cedc89;--olive:#526b3a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#2d4327 0,transparent 44rem),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}a{color:inherit}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:.94rem}.brand b{color:var(--accent)}.back{color:var(--muted);font-size:.9rem;text-decoration:none}.eyebrow{font-size:.74rem;text-transform:uppercase;color:var(--accent);letter-spacing:2px;font-weight:800}h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.16;letter-spacing:normal;margin:14px 0 20px;overflow-wrap:break-word}p{color:var(--muted);margin:0}.intro{max-width:880px;line-height:1.7;margin-bottom:36px}.series{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}.series button{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font-size:1rem;font-weight:700}.series button.active{background:var(--accent);color:#132112;border-color:var(--accent)}.series small{display:block;font-weight:500;opacity:.8}h2{font-size:1.65rem;margin:8px 0}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}input,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:13px 15px;font:inherit;min-width:0}input{flex:1 1 260px}select{flex:0 1 220px}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}.check input{flex:none;accent-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:16px 0 30px}.mod{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:178px}.category{text-transform:uppercase;color:var(--accent);font-size:.69rem;letter-spacing:1.1px;font-weight:800}.mod h3{font-size:1.13rem;line-height:1.3;margin:0;overflow-wrap:anywhere}.by{font-size:.86rem;color:var(--muted)}.tag{font-size:.79rem;color:#d8bf91}.action{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--accent);color:#172312;padding:10px 13px;border-radius:8px;font-weight:800;text-decoration:none;font-size:.88rem}.action:hover{background:#e3edaa}.third-party{border-color:#9f773e}.source-warning{border:1px solid #9f773e;background:#3a2d1a;color:#ffe4ad;border-radius:9px;padding:10px 12px;font-size:.82rem;line-height:1.4}.source-warning strong{display:block;font-weight:800;margin-bottom:4px}.external-domain{font-size:.78rem;overflow-wrap:anywhere;color:#e1d0aa}.action.external{background:#eac27c;color:#30200b}.action.external:hover{background:#f5d59a}.missing{color:var(--muted);font-size:.85rem;margin-top:auto}.empty{padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;grid-column:1/-1}footer{border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);padding-bottom:36px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:550px){header,main,footer{padding:19px}.series button{flex:1 1 100%}.filters select{flex:1}.back{font-size:.8rem}.brand{font-size:.75rem}}
+:root{
+ color-scheme:dark;
+ --ink:#f9f7ff;--muted:#d5d2e7;--bg:#100d1d;
+ --panel:#191328;--line:#574773;--accent:#cfff00;
+ --blue:#5058f0;--purple:#8a50d8;
+ --default-panel:#282044;--default-line:#7965a8;
+ --tag:#e2d9f6;--default-tag:#e6d9ff;
+ --font:"Poppins","Century Gothic","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:
+  radial-gradient(ellipse 680px 580px at 0% 12%,rgba(80,88,240,.33),transparent 95%),
+  radial-gradient(ellipse 780px 620px at 100% 0%,rgba(138,80,216,.38),transparent 95%),
+  radial-gradient(ellipse 760px 550px at 12% 100%,rgba(80,88,240,.20),transparent 95%),
+  var(--bg);
+ background-attachment:fixed;
+ color:var(--ink);font:400 16px/1.6 var(--font)
+}
+a{color:inherit}
+header,main,footer{max-width:1120px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid rgba(190,173,244,.24)}
+.brand{font-size:1rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.brand b{color:var(--accent)}
+.back{color:var(--ink);font-size:.86rem;font-weight:500;text-decoration:none;border:1px solid #8674aa;border-radius:12px;padding:9px 13px;background:#161124}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+.eyebrow{font-size:.74rem;text-transform:uppercase;color:var(--accent);letter-spacing:1.4px;font-weight:600}
+h1{font-size:clamp(2.0rem,4.7vw,3.25rem);line-height:1.18;letter-spacing:-.8px;color:var(--accent);font-weight:700;margin:14px 0 18px;overflow-wrap:break-word}
+p{color:var(--muted);margin:0}
+.intro{max-width:880px;line-height:1.7;margin-bottom:32px}
+.series{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}
+button,input,select{font-family:var(--font)}
+.series button{padding:13px 16px;border-radius:13px;border:1px solid #8976b2;background:#1b152d;color:var(--ink);cursor:pointer;text-align:left;font-size:.95rem;font-weight:600}
+.series button:hover{border-color:var(--accent)}
+.series button.active{background:var(--accent);color:#151321;border-color:var(--accent)}
+.series small{display:block;font-weight:500;font-size:.78rem;opacity:.9}
+h2{font-size:1.6rem;line-height:1.3;font-weight:700;margin:8px 0}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
+input,select{background:#191328;color:var(--ink);border:1px solid #7864a0;border-radius:12px;padding:12px 14px;font:inherit;min-width:0}
+input::placeholder{color:#c5bbda;opacity:1}
+input{flex:1 1 260px}select{flex:0 1 220px}
+.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.91rem}
+.check input{flex:none;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:16px 0 30px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:178px}
+.category{text-transform:uppercase;color:var(--accent);font-size:.72rem;letter-spacing:.9px;font-weight:600;overflow-wrap:anywhere}
+.mod h4{color:var(--ink);font-weight:600;font-size:1.12rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.tag{font-size:.80rem;color:var(--tag);line-height:1.5}
+.tag.historical{color:#cdc5e1}
+.action{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--accent);color:#171421;border:1px solid var(--accent);padding:9px 12px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.82rem;line-height:1.5}
+.action:hover{background:#e4ff80;border-color:#e4ff80}
+.third-party{border-color:#b58a51}
+.source-warning{border:1px solid #b58a51;background:#36263b;color:#ffe6b9;border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.5}
+.source-warning strong{display:block;font-weight:700;margin-bottom:4px}
+.external-domain{font-size:.78rem;overflow-wrap:anywhere;color:#efdbbf}
+.action.external{background:#ffdb98;color:#30200b;border-color:#ffdb98}
+.action.external:hover{background:#ffe9c2;border-color:#ffe9c2}
+.missing{color:var(--muted);font-size:.85rem;margin-top:auto}
+.empty{padding:30px;border:1px dashed #8e77b7;border-radius:14px;color:var(--muted);text-align:center;grid-column:1/-1;background:#1a142d}
+footer{border-top:1px solid rgba(190,173,244,.24);font-size:.83rem;color:var(--muted);padding-bottom:36px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Two labelled sections are distinct by heading as well as by colour. */
+.group-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.group-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #826eae;border-radius:10px;background:var(--panel);color:var(--ink);font-size:.85rem;font-weight:600;text-decoration:none}
+.group-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.group-nav a:last-child{background:var(--default-panel);border-color:var(--default-line)}
+.group-nav span{font-weight:500;color:var(--muted)}
+.mod-group{margin:0 0 36px;scroll-margin-top:18px}
+.group-heading{border-bottom:1px solid #6d5a95;padding:0 0 12px;margin-bottom:16px}
+.group-heading h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:1.30rem;line-height:1.35;font-weight:600;margin:0 0 7px;color:var(--accent)}
+.group-heading p{font-size:.90rem;line-height:1.6}
+.group-count{font-size:.75rem;line-height:1.4;font-weight:500;background:#201936;color:#ece6ff;padding:3px 9px;border:1px solid #826eae;border-radius:20px;white-space:nowrap}
+#defaultMods .group-heading{border-color:var(--default-line)}
+#defaultMods .group-heading h3{color:#e5d7ff}
+#defaultMods .group-count{background:var(--default-panel);border-color:var(--default-line);color:#f0e6ff}
+.mod.default-mod{background:var(--default-panel);border-color:var(--default-line)}
+.mod.default-mod .tag{color:var(--default-tag)}
+.mod.default-mod.third-party{border-color:#b58a51}
+.group-nav[hidden],.group-nav a[hidden],.mod-group[hidden],#noMatches[hidden]{display:none}
+@media(max-width:550px){
+ header,main,footer{padding:19px}
+ header{align-items:flex-start}
+ .brand{font-size:.82rem;letter-spacing:.9px}
+ .back{font-size:.73rem;padding:7px 9px;text-align:center}
+ h1{letter-spacing:-.4px}
+ .series button{flex:1 1 100%}
+ .filters select{flex:1}
+ .group-heading h3{font-size:1.12rem}
+ .group-nav a{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -20,7 +111,25 @@
 <div class="filters"><input id="search" type="search" placeholder="Search mod name or creator…" aria-label="Search mods"><select id="category" aria-label="Category"><option>All categories</option></select></div>
 <label class="check"><input id="historical" type="checkbox" checked> Show previously featured mods too</label>
 <p id="count" aria-live="polite" style="margin-top:12px;font-size:.86rem"></p>
-<div class="grid" id="grid"></div>
+<nav class="group-nav" id="groupNav" aria-label="Jump to mod sections" hidden>
+ <a id="seriesJump" href="#seriesMods">Mods featured in this series <span id="seriesJumpCount"></span></a>
+ <a id="defaultJump" href="#defaultMods">Default gameplay mods <span id="defaultJumpCount"></span></a>
+</nav>
+<section class="mod-group" id="seriesMods" aria-labelledby="seriesModsTitle" hidden>
+ <div class="group-heading">
+  <h3 id="seriesModsTitle">Mods featured in this series <span class="group-count" id="seriesModsCount"></span></h3>
+  <p>Vehicles, machinery, buildings and other mods automatically detected in this series, plus gameplay confirmed by Craigyboy.</p>
+ </div>
+ <div class="grid" id="seriesGrid"></div>
+</section>
+<section class="mod-group" id="defaultMods" aria-labelledby="defaultModsTitle" hidden>
+ <div class="group-heading">
+  <h3 id="defaultModsTitle">Default gameplay mods <span class="group-count" id="defaultModsCount"></span></h3>
+  <p>My regular gameplay mods, included in series where enabled.</p>
+ </div>
+ <div class="grid" id="defaultGrid"></div>
+</section>
+<p class="empty" id="noMatches" hidden>No mods match these filters.</p>
 </section><p id="empty" class="empty" hidden>Mod lists will appear when a series has been added.</p>
 </main>
 <footer>All mods belong to their original creators. Some privately edited versions may differ from the original. Not affiliated with GIANTS Software. Third-party pages are external links, not verified ModHub listings. Mods can be updated or removed by their authors.</footer>
@@ -50,10 +159,26 @@ function render(){
  categoryOptions(s.mods);
  const q=$('search').value.trim().toLowerCase(), c=$('category').value;
  let rows=s.mods.filter(m=>(!q||(m.title+' '+m.author+' '+m.category+' '+(m.modhub_category||'')).toLowerCase().includes(q))&&(c==='All categories'||(c.startsWith('hub:')?m.modhub_category===c.slice(4):m.category===c||m.modhub_category===c))&&($('historical').checked||!m.previous));
- $('count').textContent=rows.length+' of '+s.mods.length+' mods';$('grid').replaceChildren();
- if(!rows.length){$('grid').append(el('div','empty','No mods match these filters.'));return}
- for(const m of rows){
-  const card=el('article','mod');card.append(el('div','category',m.modhub_category||m.category));card.append(el('h3','',m.title));
+ $('count').textContent=rows.length+' of '+s.mods.length+' mods';
+ // The data is already alphabetically sorted. Partition without reordering.
+ const featured=rows.filter(m=>m.inclusion_reason!=='default');
+ const defaults=rows.filter(m=>m.inclusion_reason==='default');
+ renderGroup('series',featured);
+ renderGroup('default',defaults);
+ $('groupNav').hidden=!rows.length;
+ $('noMatches').hidden=!!rows.length;
+}
+function renderGroup(group,rows){
+ const section=$(group+'Mods'),grid=$(group+'Grid'),jump=$(group+'Jump');
+ section.hidden=!rows.length;jump.hidden=!rows.length;
+ $(group+'ModsCount').textContent=rows.length+(rows.length===1?' mod':' mods');
+ $(group+'JumpCount').textContent='('+rows.length+')';
+ grid.replaceChildren();
+ for(const m of rows)grid.append(renderCard(m));
+}
+function renderCard(m){
+  const card=el('article',m.inclusion_reason==='default'?'mod default-mod':'mod');
+  card.append(el('div','category',m.modhub_category||m.category));card.append(el('h4','',m.title));
   const reasons={default:'Included in every series where enabled',
     confirmed:'Confirmed by Craigyboy for this series',detected:'Automatically detected in this series'};
   if(reasons[m.inclusion_reason])card.append(el('div','tag',reasons[m.inclusion_reason]));
@@ -78,8 +203,7 @@ function render(){
   }else if(m.url&&(m.status==='verified'||m.status==='private')){
     const link=el('a','action',m.status==='private'?'Original on ModHub ↗':'View on official ModHub ↗');link.href=m.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
   }else card.append(el('div','missing',m.status==='private'?'Not available for download':'Official link not yet confirmed'));
-  $('grid').append(card)
- }
+  return card
 }
 ['search','category','historical'].forEach(id=>$(id).addEventListener('input',render));render();
 </script>
