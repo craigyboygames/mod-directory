@@ -39,6 +39,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:14px;bo
 h1{font-size:clamp(2.0rem,4.7vw,3.25rem);line-height:1.18;letter-spacing:-.8px;color:var(--accent);font-weight:700;margin:14px 0 18px;overflow-wrap:break-word}
 p{color:var(--muted);margin:0}
 .intro{max-width:880px;line-height:1.7;margin-bottom:32px}
+.intro p+p{margin-top:12px}
 .series{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}
 button,input,select{font-family:var(--font)}
 .series button{padding:13px 16px;border-radius:13px;border:1px solid #8976b2;background:#1b152d;color:var(--ink);cursor:pointer;text-align:left;font-size:.95rem;font-weight:600}
@@ -106,7 +107,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <main>
 <div class="eyebrow">Farming Simulator 25 • Let's Play resources</div>
 <h1>Find the mods from my series.</h1>
-<p class="intro">Browse the mods automatically detected in my saves, gameplay I have confirmed for each series and my default gameplay mods, which are listed whenever enabled. Each mod explains why it appears in the collection. Official downloads link to ModHub; third-party pages carry a use-at-your-own-risk warning.</p>
+<div class="intro"><p>Explore the mods I use throughout my Farming Simulator 25 Let’s Play series. My live directory automatically updates as each series progresses, with separate sections for featured mods and my default gameplay mods that are enabled in that series.</p><p>Each mod includes a link to its download page wherever available. Official ModHub links are prioritised, and third-party downloads are clearly marked with a use-at-your-own-risk warning.</p></div>
 <div class="eyebrow">Select your series</div><nav class="series" id="series" aria-label="Let's Play series"></nav>
 <section id="listing" hidden>
 <h2 id="seriesTitle"></h2><p id="seriesInfo"></p>
