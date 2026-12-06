@@ -181,8 +181,6 @@ function renderCard(m){
   card.append(el('div','category',m.modhub_category||m.category));card.append(el('h4','',m.title));
   const reasons={default:'Included in every series where enabled',
     confirmed:'Confirmed by Craigyboy for this series',detected:'Automatically detected in this series'};
-  if(reasons[m.inclusion_reason])card.append(el('div','tag',reasons[m.inclusion_reason]));
-  if(m.previous)card.append(el('div','tag historical','Previously featured'));
   if(m.status==='private'||m.status==='edit_candidate'){
     card.append(el('div','tag',m.status==='private'?'Private edit or creation':'Possible private edit — pending review'));
   }
@@ -203,6 +201,8 @@ function renderCard(m){
   }else if(m.url&&(m.status==='verified'||m.status==='private')){
     const link=el('a','action',m.status==='private'?'Original on ModHub ↗':'View on official ModHub ↗');link.href=m.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
   }else card.append(el('div','missing',m.status==='private'?'Not available for download':'Official link not yet confirmed'));
+  if(reasons[m.inclusion_reason])card.append(el('div','tag',reasons[m.inclusion_reason]));
+  if(m.previous)card.append(el('div','tag historical','Previously featured'));
   return card
 }
 ['search','category','historical'].forEach(id=>$(id).addEventListener('input',render));render();
