@@ -58,7 +58,7 @@ input{flex:1 1 260px}select{flex:0 1 220px}
 .category{text-transform:uppercase;color:var(--accent);font-size:.72rem;letter-spacing:.9px;font-weight:600;overflow-wrap:anywhere}
 .mod h4{color:var(--ink);font-weight:600;font-size:1.12rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
 .tag{font-size:.80rem;color:var(--tag);line-height:1.5}
-.platforms{font-size:.76rem;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.platforms{font-size:.76rem;color:var(--accent);line-height:1.5;overflow-wrap:anywhere}
 .platforms strong{font-weight:600}
 .tag.historical{color:#cdc5e1}
 .action{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--accent);color:#171421;border:1px solid var(--accent);padding:9px 12px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.82rem;line-height:1.5}
@@ -184,12 +184,6 @@ function renderGroup(group,rows){
 function renderCard(m){
   const card=el('article',m.inclusion_reason==='default'?'mod default-mod':'mod');
   card.append(el('div','category',m.modhub_category||m.category));card.append(el('h4','',m.title));
-  const platformNames={'PC/MAC':'PC/Mac',PS5:'PS5',XBS:'Xbox X|S',S2:'Switch 2'};
-  const platforms=m.status==='verified'&&Array.isArray(m.modhub_platforms)?m.modhub_platforms.filter(p=>Object.hasOwn(platformNames,p)).map(p=>platformNames[p]):[];
-  const compatibility=el('div','platforms');
-  compatibility.append(el('strong','','Platforms: '),document.createTextNode(platforms.length?platforms.join(' · '):'Not confirmed'));
-  if(platforms.length)compatibility.title='Supported platforms listed on the official ModHub';
-  card.append(compatibility);
   const reasons={default:'Included in every series where enabled',
     confirmed:'Confirmed by Craigyboy for this series',detected:'Automatically detected in this series'};
   if(m.status==='private'||m.status==='edit_candidate'){
@@ -214,6 +208,12 @@ function renderCard(m){
   }else card.append(el('div','missing',m.status==='private'?'Not available for download':'Official link not yet confirmed'));
   if(reasons[m.inclusion_reason])card.append(el('div','tag',reasons[m.inclusion_reason]));
   if(m.previous)card.append(el('div','tag historical','Previously featured'));
+  const platformNames={'PC/MAC':'PC/Mac',PS5:'PS5',XBS:'Xbox X|S',S2:'Switch 2'};
+  const platforms=m.status==='verified'&&Array.isArray(m.modhub_platforms)?m.modhub_platforms.filter(p=>Object.hasOwn(platformNames,p)).map(p=>platformNames[p]):[];
+  const compatibility=el('div','platforms');
+  compatibility.append(el('strong','','Platforms: '),document.createTextNode(platforms.length?platforms.join(' · '):'Not confirmed'));
+  if(platforms.length)compatibility.title='Supported platforms listed on the official ModHub';
+  card.append(compatibility);
   return card
 }
 ['search','category','historical'].forEach(id=>$(id).addEventListener('input',render));render();
