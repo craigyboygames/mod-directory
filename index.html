@@ -113,7 +113,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="eyebrow">Select your series</div><nav class="series" id="series" aria-label="Let's Play series"></nav>
 <section id="listing" hidden>
 <h2 id="seriesTitle"></h2><p id="seriesInfo"></p>
-<div class="filters"><input id="search" type="search" placeholder="Search mod name or creator…" aria-label="Search mods"><select id="category" aria-label="Category"><option>All categories</option></select></div>
+<div class="filters"><input id="search" type="search" placeholder="Search mod name…" aria-label="Search mod name"><select id="category" aria-label="Category"><option>All categories</option><option>Map</option><option>Machinery</option><option>Buildings &amp; placeables</option><option>Objects &amp; tools</option><option>Gameplay</option></select></div>
 <label class="check"><input id="historical" type="checkbox" checked> Show previously featured mods too</label>
 <p id="count" aria-live="polite" style="margin-top:12px;font-size:.86rem"></p>
 <nav class="group-nav" id="groupNav" aria-label="Jump to mod sections" hidden>
@@ -142,28 +142,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script>
 const data=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);let active=Number(new URLSearchParams(location.search).get('series'))||0;if(!Number.isInteger(active)||active<0||active>=data.length)active=0;
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
-const generalCategories=['Map','Machinery','Buildings & placeables','Objects & tools','Gameplay'];
-function categoryOptions(mods){
- const select=$('category'), previous=select.value;
- select.replaceChildren(el('option','','All categories'));
- const general=el('optgroup');general.label='General categories';
- for(const name of generalCategories){const o=el('option','',name);o.value=name;general.append(o)}
- select.append(general);
- const official=[...new Set(mods.map(m=>m.modhub_category).filter(c=>c&&!generalCategories.includes(c)))].sort((a,b)=>a.localeCompare(b));
- if(official.length){const group=el('optgroup');group.label='Official ModHub categories';
-  for(const name of official){const o=el('option','',name);o.value='hub:'+name;group.append(o)}
-  select.append(group)
- }
- select.value=[...select.options].some(o=>o.value===previous)?previous:'All categories';
+function matchesFilters(m,q,c,includeHistorical){
+ return (!q||m.title.toLowerCase().includes(q))&&(c==='All categories'||m.category===c)&&(includeHistorical||!m.previous)
 }
 function setSeries(i){active=i;$('search').value='';$('category').selectedIndex=0;render()}
 function render(){
  $('series').replaceChildren();data.forEach((s,i)=>{const b=el('button',i===active?'active':'',s.title);b.type='button';b.setAttribute('aria-current',i===active?'true':'false');b.append(el('small','',s.mods.length+' mods'+(s.archived?' • archived':'')));b.onclick=()=>setSeries(i);$('series').append(b)});
  $('listing').hidden=!data.length;$('empty').hidden=!!data.length;if(!data.length)return;
  const s=data[active];$('seriesTitle').textContent=s.title;$('seriesInfo').textContent=[s.map,s.archived?'Archived series':'Series collection',Number.isInteger(s.released_episode)?'Up to Episode '+s.released_episode:''].filter(Boolean).join(' • ');
- categoryOptions(s.mods);
  const q=$('search').value.trim().toLowerCase(), c=$('category').value;
- let rows=s.mods.filter(m=>(!q||(m.title+' '+m.author+' '+m.category+' '+(m.modhub_category||'')).toLowerCase().includes(q))&&(c==='All categories'||(c.startsWith('hub:')?m.modhub_category===c.slice(4):m.category===c||m.modhub_category===c))&&($('historical').checked||!m.previous));
+ let rows=s.mods.filter(m=>matchesFilters(m,q,c,$('historical').checked));
  $('count').textContent=rows.length+' of '+s.mods.length+' mods';
  // The data is already alphabetically sorted. Partition without reordering.
  const featured=rows.filter(m=>m.inclusion_reason!=='default');
