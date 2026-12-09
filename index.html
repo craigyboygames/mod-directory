@@ -73,11 +73,13 @@ input{flex:1 1 260px}select{flex:0 1 220px}
 .empty{padding:30px;border:1px dashed #8e77b7;border-radius:14px;color:var(--muted);text-align:center;grid-column:1/-1;background:#1a142d}
 footer{border-top:1px solid rgba(190,173,244,.24);font-size:.83rem;color:var(--muted);padding-bottom:36px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-/* Two labelled sections are distinct by heading as well as by colour. */
+/* Separate sections for featured, default and third-party mods. */
 .group-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
 .group-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #826eae;border-radius:10px;background:var(--panel);color:var(--ink);font-size:.85rem;font-weight:600;text-decoration:none}
 .group-nav a:hover{border-color:var(--accent);color:var(--accent)}
-.group-nav a:last-child{background:var(--default-panel);border-color:var(--default-line)}
+.group-nav #defaultJump{background:var(--default-panel);border-color:var(--default-line)}
+.group-nav #thirdPartyJump{background:var(--panel);border-color:#b58a51}
+.group-nav #thirdPartyJump:hover{color:#ffdb98;border-color:#ffdb98}
 .group-nav span{font-weight:500;color:var(--muted)}
 .mod-group{margin:0 0 36px;scroll-margin-top:18px}
 .group-heading{border-bottom:1px solid #6d5a95;padding:0 0 12px;margin-bottom:16px}
@@ -89,6 +91,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #defaultMods .group-count{background:var(--default-panel);border-color:var(--default-line);color:#f0e6ff}
 .mod.default-mod{background:var(--default-panel);border-color:var(--default-line)}
 .mod.default-mod .tag{color:var(--default-tag)}
+#thirdPartyMods .group-heading{border-color:#b58a51}
+#thirdPartyMods .group-heading h3{color:#ffdb98}
+#thirdPartyMods .group-count{background:#36263b;border-color:#b58a51;color:#ffe6b9}
 .mod.default-mod.third-party{border-color:#b58a51}
 .group-nav[hidden],.group-nav a[hidden],.mod-group[hidden],#noMatches[hidden]{display:none}
 @media(max-width:550px){
@@ -109,7 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <main>
 <div class="eyebrow">Farming Simulator 25 • Let's Play resources</div>
 <h1>Find the mods from my series.</h1>
-<div class="intro"><p>Explore the mods I use throughout my Farming Simulator 25 Let’s Play series. My live directory automatically updates as each series progresses, with separate sections for featured mods and my default gameplay mods that are enabled in that series.</p><p>Each mod includes a link to its download page wherever available. Official ModHub links are prioritised, and third-party downloads are clearly marked with a use-at-your-own-risk warning.</p></div>
+<div class="intro"><p>Explore the mods I use throughout my Farming Simulator 25 Let’s Play series. My live directory automatically updates as each series progresses, with separate sections for featured mods, my default gameplay mods that are enabled in that series, and third-party mods and maps.</p><p>Each mod includes a link to its download page wherever available. Official ModHub links are prioritised, and third-party downloads are clearly marked with a use-at-your-own-risk warning.</p></div>
 <div class="eyebrow">Select your series</div><nav class="series" id="series" aria-label="Let's Play series"></nav>
 <section id="listing" hidden>
 <h2 id="seriesTitle"></h2><p id="seriesInfo"></p>
@@ -119,6 +124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <nav class="group-nav" id="groupNav" aria-label="Jump to mod sections" hidden>
  <a id="seriesJump" href="#seriesMods">Mods featured in this series <span id="seriesJumpCount"></span></a>
  <a id="defaultJump" href="#defaultMods">Default gameplay mods <span id="defaultJumpCount"></span></a>
+ <a id="thirdPartyJump" href="#thirdPartyMods">Third-party mods &amp; maps <span id="thirdPartyJumpCount"></span></a>
 </nav>
 <section class="mod-group" id="seriesMods" aria-labelledby="seriesModsTitle" hidden>
  <div class="group-heading">
@@ -133,6 +139,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <p>My regular gameplay mods, included in series where enabled.</p>
  </div>
  <div class="grid" id="defaultGrid"></div>
+</section>
+<section class="mod-group" id="thirdPartyMods" aria-labelledby="thirdPartyModsTitle" hidden>
+ <div class="group-heading">
+  <h3 id="thirdPartyModsTitle">Third-party mods &amp; maps <span class="group-count" id="thirdPartyModsCount"></span></h3>
+  <p>Mods and maps used in this series that link to external download pages rather than the official ModHub. Download and use at your own risk.</p>
+ </div>
+ <div class="grid" id="thirdPartyGrid"></div>
 </section>
 <p class="empty" id="noMatches" hidden>No mods match these filters.</p>
 </section><p id="empty" class="empty" hidden>Mod lists will appear when a series has been added.</p>
@@ -154,10 +167,13 @@ function render(){
  let rows=s.mods.filter(m=>matchesFilters(m,q,c,$('historical').checked));
  $('count').textContent=rows.length+' of '+s.mods.length+' mods';
  // The data is already alphabetically sorted. Partition without reordering.
- const featured=rows.filter(m=>m.inclusion_reason!=='default');
- const defaults=rows.filter(m=>m.inclusion_reason==='default');
+ // Source takes priority: a third-party mod belongs in its own section once.
+ const featured=rows.filter(m=>m.status!=='third_party'&&m.inclusion_reason!=='default');
+ const defaults=rows.filter(m=>m.status!=='third_party'&&m.inclusion_reason==='default');
+ const thirdParty=rows.filter(m=>m.status==='third_party');
  renderGroup('series',featured);
  renderGroup('default',defaults);
+ renderGroup('thirdParty',thirdParty);
  $('groupNav').hidden=!rows.length;
  $('noMatches').hidden=!!rows.length;
 }
