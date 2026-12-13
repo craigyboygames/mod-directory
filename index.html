@@ -111,6 +111,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #seriesRules h3{margin:0 0 6px;font-size:1.05rem;color:var(--ink)}
 #seriesRules a{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #seriesRules[hidden]{display:none}
+/* Branded PDF viewer: uses the existing Mod Directory tab icon. */
+body.rules-viewer{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+.rules-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.rules-toolbar strong{font-size:.95rem;color:var(--accent);overflow-wrap:anywhere}
+.rules-toolbar a{font-size:.82rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rules-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#525659}
+.rules-message{padding:24px}
+
 </style>
 </head>
 <body>
@@ -174,19 +182,48 @@ async function rulesPath(s){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rulesKey(s)));
  return 'series-rules/'+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')+'.pdf';
 }
+async function findRulesPDF(s){
+ const path=await rulesPath(s),url=new URL(path,location.href);
+ const response=await fetch(url,{method:'HEAD',cache:'no-store'});
+ if(!response.ok||!(response.headers.get('content-type')||'').toLowerCase().includes('application/pdf'))return null;
+ url.searchParams.set('v',response.headers.get('etag')||response.headers.get('last-modified')||String(Date.now()));
+ return url.href;
+}
+async function openRulesViewer(hash){
+ document.body.classList.add('rules-viewer');
+ document.title='Series Rules | Craigyboy Games';
+ const toolbar=el('div','rules-toolbar'), title=el('strong','','Series Rules');
+ const back=el('a','','Back to Mod Directory');
+ const home=new URL(location.href);home.search='';home.hash='';back.href=home.href;
+ toolbar.append(title,back);
+ const message=el('p','rules-message','Loading series rules…');
+ document.body.replaceChildren(toolbar,message);
+ try{
+   if(!/^[0-9a-f]{64}$/.test(hash)||!globalThis.crypto?.subtle)throw Error('Invalid rules link');
+   const matches=(await Promise.all(data.map(async(s,i)=>({s,i,path:await rulesPath(s)})))).filter(x=>x.path==='series-rules/'+hash+'.pdf');
+   if(matches.length!==1)throw Error('Series not available');
+   const {s,i}=matches[0];
+   document.title=s.title+' | Series Rules';title.textContent=document.title;
+   home.searchParams.set('series',String(i));back.href=home.href;
+   const pdf=await findRulesPDF(s);if(!pdf)throw Error('PDF not available');
+   const direct=el('a','','Open original PDF ↗');direct.href=pdf;direct.target='_blank';direct.rel='noopener noreferrer';
+   toolbar.insertBefore(direct,back);
+   const frame=el('iframe','rules-frame');frame.title=s.title+' series rules PDF';frame.src=pdf;
+   message.replaceWith(frame);
+ }catch(err){message.textContent='The rules PDF is not available. Return to the Mod Directory to choose another series.';}
+}
 function showSeriesRules(s){
  const request=++rulesSelection, box=$('seriesRules'), link=$('seriesRulesLink');
  box.hidden=true;link.removeAttribute('href');
  const key=rulesKey(s);
  if(data.filter(x=>rulesKey(x)===key).length!==1||!globalThis.crypto?.subtle||location.protocol==='file:')return;
- if(!rulesCache.has(key))rulesCache.set(key,(async()=>{
-   const path=await rulesPath(s),url=new URL(path,location.href);
-   const response=await fetch(url,{method:'HEAD',cache:'no-store'});
-   if(!response.ok||!(response.headers.get('content-type')||'').toLowerCase().includes('application/pdf'))return null;
-   url.searchParams.set('v',response.headers.get('etag')||response.headers.get('last-modified')||String(Date.now()));
-   return url.href;
- })().catch(()=>{rulesCache.delete(key);return null}));
- rulesCache.get(key).then(url=>{if(request!==rulesSelection||!url)return;link.href=url;box.hidden=false});
+ if(!rulesCache.has(key))rulesCache.set(key,findRulesPDF(s).catch(()=>{rulesCache.delete(key);return null}));
+ rulesCache.get(key).then(url=>{
+   if(request!==rulesSelection||!url)return;
+   const viewer=new URL(location.href);viewer.search='';viewer.hash='';
+   viewer.searchParams.set('rules',new URL(url).pathname.split('/').pop().replace(/\.pdf$/,''));
+   link.href=viewer.href;box.hidden=false;
+ });
 }
 function setSeries(i){active=i;$('search').value='';$('category').selectedIndex=0;render()}
 function render(){
@@ -251,6 +288,9 @@ function renderCard(m){
   card.append(compatibility);
   return card
 }
-['search','category','historical'].forEach(id=>$(id).addEventListener('input',render));render();
+const viewerHash=new URLSearchParams(location.search).get('rules');
+if(viewerHash!==null){openRulesViewer(viewerHash)}else{
+ ['search','category','historical'].forEach(id=>$(id).addEventListener('input',render));render();
+}
 </script>
 </body></html>
