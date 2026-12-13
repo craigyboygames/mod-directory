@@ -107,6 +107,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .group-heading h3{font-size:1.12rem}
  .group-nav a{flex:1 1 auto}
 }
+#seriesRules{margin:16px 0 20px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--panel)}
+#seriesRules h3{margin:0 0 6px;font-size:1.05rem;color:var(--ink)}
+#seriesRules a{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#seriesRules[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -118,6 +122,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="eyebrow">Select your series</div><nav class="series" id="series" aria-label="Let's Play series"></nav>
 <section id="listing" hidden>
 <h2 id="seriesTitle"></h2><p id="seriesInfo"></p>
+<section id="seriesRules" aria-labelledby="seriesRulesTitle" hidden>
+ <h3 id="seriesRulesTitle">Rules for this series</h3>
+ <p>Starting conditions, gameplay rules and objectives for this Let's Play.</p>
+ <a id="seriesRulesLink" target="_blank" rel="noopener noreferrer">View series rules (PDF) ↗</a>
+</section>
 <div class="filters"><input id="search" type="search" placeholder="Search mod name…" aria-label="Search mod name"><select id="category" aria-label="Category"><option>All categories</option><option>Map</option><option>Machinery</option><option>Buildings &amp; placeables</option><option>Objects &amp; tools</option><option>Gameplay</option></select></div>
 <label class="check"><input id="historical" type="checkbox" checked> Show previously featured mods too</label>
 <p id="count" aria-live="polite" style="margin-top:12px;font-size:.86rem"></p>
@@ -158,11 +167,33 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function matchesFilters(m,q,c,includeHistorical){
  return (!q||m.title.toLowerCase().includes(q))&&(c==='All categories'||m.category===c)&&(includeHistorical||!m.previous)
 }
+// Series Rules Manager v1: PDFs are independent of automatic mod publishing.
+const rulesCache=new Map();let rulesSelection=0;
+function rulesKey(s){return JSON.stringify([s.title,s.map||''])}
+async function rulesPath(s){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rulesKey(s)));
+ return 'series-rules/'+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')+'.pdf';
+}
+function showSeriesRules(s){
+ const request=++rulesSelection, box=$('seriesRules'), link=$('seriesRulesLink');
+ box.hidden=true;link.removeAttribute('href');
+ const key=rulesKey(s);
+ if(data.filter(x=>rulesKey(x)===key).length!==1||!globalThis.crypto?.subtle||location.protocol==='file:')return;
+ if(!rulesCache.has(key))rulesCache.set(key,(async()=>{
+   const path=await rulesPath(s),url=new URL(path,location.href);
+   const response=await fetch(url,{method:'HEAD',cache:'no-store'});
+   if(!response.ok||!(response.headers.get('content-type')||'').toLowerCase().includes('application/pdf'))return null;
+   url.searchParams.set('v',response.headers.get('etag')||response.headers.get('last-modified')||String(Date.now()));
+   return url.href;
+ })().catch(()=>{rulesCache.delete(key);return null}));
+ rulesCache.get(key).then(url=>{if(request!==rulesSelection||!url)return;link.href=url;box.hidden=false});
+}
 function setSeries(i){active=i;$('search').value='';$('category').selectedIndex=0;render()}
 function render(){
  $('series').replaceChildren();data.forEach((s,i)=>{const b=el('button',i===active?'active':'',s.title);b.type='button';b.setAttribute('aria-current',i===active?'true':'false');b.append(el('small','',s.mods.length+' mods'+(s.archived?' • archived':'')));b.onclick=()=>setSeries(i);$('series').append(b)});
  $('listing').hidden=!data.length;$('empty').hidden=!!data.length;if(!data.length)return;
  const s=data[active];$('seriesTitle').textContent=s.title;$('seriesInfo').textContent=[s.map,s.archived?'Archived series':'Series collection',Number.isInteger(s.released_episode)?'Up to Episode '+s.released_episode:''].filter(Boolean).join(' • ');
+ showSeriesRules(s);
  const q=$('search').value.trim().toLowerCase(), c=$('category').value;
  let rows=s.mods.filter(m=>matchesFilters(m,q,c,$('historical').checked));
  $('count').textContent=rows.length+' of '+s.mods.length+' mods';
